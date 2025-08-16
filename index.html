@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Match — Kids Pro (EN)</title>
+  <meta name="theme-color" content="#0a0d1a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script> if ('serviceWorker' in navigator) { addEventListener('load', () => navigator.serviceWorker.register('service-worker.js')); } </script>
+</head>
+<body class="theme-blue kids-candy">
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <div id="app" class="container">
+    <header class="header-pro">
+      <div class="brand-row">
+        <img src="icons/logo.png" alt="Logo" class="logo-img">
+        <div>
+          <h1 class="brand">Color Match — Kids Pro</h1>
+          <p class="tagline">Color 🎨 & Mascot 🐾 — Shop • Settings • Leaderboard</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="coins">🪙 <b id="coins">0</b></div>
+        <div class="vols">
+          <label>Music</label><input id="volMusic" type="range" min="0" max="1" step="0.01">
+          <label>SFX</label><input id="volSfx" type="range" min="0" max="1" step="0.01">
+        </div>
+        <button id="btnMute" class="btn subtle">🔊</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="panel card glass">
+        <h2 class="hero-title center">Choose a mode:</h2>
+        <div class="home-grid">
+          <button id="btnColor" class="home-btn primary">🎨 Color Match</button>
+          <button id="btnMascot" class="home-btn">🐾 Mascot Match</button>
+          <button id="btnShop" class="home-btn">🛍️ Shop</button>
+          <button id="btnSettings" class="home-btn">⚙️ Settings</button>
+          <button id="btnLeaderboard" class="home-btn">🏆 Leaderboard</button>
+        </div>
+      </section>
+
+      <section id="settings" class="panel card glass hidden">
+        <h3>Settings</h3>
+        <div class="grid2 settings">
+          <div class="card soft glass">
+            <div class="row field"><label>Duration</label>
+              <select id="duration" class="select"><option value="30">30</option><option value="45">45</option><option value="60" selected>60</option></select></div>
+            <div class="row field"><label>Difficulty</label>
+              <select id="difficulty" class="select"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></div>
+            <div class="row field"><label>Theme</label>
+              <select id="theme" class="select"><option value="blue" selected>Blue</option><option value="purple">Purple</option><option value="teal">Teal</option><option value="candy">Candy 🍭</option><option value="rainbow">Rainbow 🌈</option><option value="space">Space 🌌</option></select></div>
+            <div class="row field"><label>Voice (color names)</label>
+              <select id="voice" class="select"><option value="en" selected>English</option><option value="ar">Arabic</option></select></div>
+            <div class="row field"><label>Default Mascot</label>
+              <select id="mascot" class="select"><option value="🐇" selected>🐇 Bunny</option><option value="🐼">🐼 Panda</option><option value="🐧">🐧 Penguin</option><option value="🦁">🦁 Lion</option><option value="🐵">🐵 Monkey</option><option value="🐱">🐱 Cat</option><option value="🐶">🐶 Dog</option><option value="🦉">🦉 Owl</option><option value="🐻">🐻 Bear</option><option value="🤖">🤖 Robot</option></select></div>
+          </div>
+          <div class="card soft glass">
+            <p class="muted">Your preferences are saved on this device.</p>
+            <button id="backFromSettings" class="btn">⬅️ Back</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="shop" class="panel card glass hidden">
+        <h3>Shop</h3>
+        <div id="shopGrid" class="shop-grid"></div>
+        <div class="row center"><button id="backFromShop" class="btn">⬅️ Back</button></div>
+      </section>
+
+      <section id="gameColor" class="hidden">
+        <div class="hud">
+          <div>Mascot: <span id="mascotTxt" class="mascot">🐇</span></div>
+          <div>Level: <b id="level">1</b></div>
+          <div>Time: <b id="time">0</b>s</div>
+          <div>Score: <b id="score">0</b></div>
+          <div>Best: <b id="best">0</b></div>
+          <div>Streak: <b id="streak">0</b></div>
+        </div>
+        <div class="card playcard glass">
+          <div id="promptWord" class="gradient-text">BLUE</div>
+          <div id="colorBox"></div>
+          <div class="actions">
+            <button id="btnNo" class="btn pill">❌ Not Match</button>
+            <button id="btnYes" class="btn pill primary">✅ Match</button>
+          </div>
+        </div>
+        <div class="row center">
+          <button id="btnPause" class="btn">⏸️ Pause</button>
+          <button id="btnMenu" class="btn">🏠 Menu</button>
+          <button id="btnRestart" class="btn primary">🔁 Restart</button>
+        </div>
+      </section>
+
+      <section id="gameMascot" class="hidden">
+        <div class="hud">
+          <div>Level: <b id="levelM">1</b></div>
+          <div>Time: <b id="timeM">0</b>s</div>
+          <div>Score: <b id="scoreM">0</b></div>
+          <div>Streak: <b id="streakM">0</b></div>
+        </div>
+        <div class="card playcard glass">
+          <div id="promptMascot" class="gradient-text">LION</div>
+          <div id="emojiBox" class="emojiShow">🦁</div>
+          <div class="actions">
+            <button id="btnNoM" class="btn pill">❌ Not Match</button>
+            <button id="btnYesM" class="btn pill primary">✅ Match</button>
+          </div>
+        </div>
+        <div class="row center">
+          <button id="btnPauseM" class="btn">⏸️ Pause</button>
+          <button id="btnMenuM" class="btn">🏠 Menu</button>
+          <button id="btnRestartM" class="btn primary">🔁 Restart</button>
+        </div>
+      </section>
+    </main>
+
+    <footer><small class="muted">Kids Pro (EN) — PWA • Offline • Shop • Settings</small></footer>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
